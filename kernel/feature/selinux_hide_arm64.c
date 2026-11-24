@@ -414,7 +414,8 @@ failure_procattr:
 static inline int patch_branch_context_to_sid(void)
 {
 	patch_branch_context_to_sid_inode_setxattr();
-	patch_branch_context_to_sid_procattr();
+	/* Check both payloads before SELinux skips newline-prefixed contexts. */
+	ksu_decide_setprocattr(false);
 	return 0;
 }
 

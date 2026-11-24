@@ -286,7 +286,7 @@ static __always_inline void replace_after_second_colon(char *str, size_t bound)
 	if (!first)
 		return;
 
-	char *second = __builtin_memchr(first, ':', bound - (first - str));
+	char *second = __builtin_memchr(first + 1, ':', bound - (first + 1 - str));
 	if (!second || !second[1] || !second[2])
 		return;
 
